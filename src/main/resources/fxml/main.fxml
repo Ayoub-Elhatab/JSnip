@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.ayoub.jsnip.ui.MainController">
+
+    <top>
+        <ToolBar>
+            <Label text="JSnip" styleClass="brand"/>
+            <Button text="New session" onAction="#newSession"/>
+            <Button text="Open .jsh" onAction="#open"/>
+            <Button text="Save .jsh" onAction="#save"/>
+            <Button text="Add JAR" onAction="#addJar"/>
+            <Button text="Add folder" onAction="#addFolder"/>
+            <Button text="Add Maven" onAction="#addMaven"/>
+            <Button text="Save snippet" onAction="#saveSnippet"/>
+            <Button text="Commands" onAction="#palette"/>
+        </ToolBar>
+    </top>
+    <left>
+        <VBox prefWidth="200" styleClass="panel">
+            <Label text="SNIPPETS"/>
+            <ListView fx:id="snippets"/>
+            <Label text="HISTORY"/>
+            <ListView fx:id="history" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+    <center>
+        <TabPane fx:id="tabs"/>
+    </center>
+</BorderPane>

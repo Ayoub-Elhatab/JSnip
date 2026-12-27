@@ -1,0 +1,7 @@
+
+.panel {
+    -fx-padding: 10;
+    -fx-spacing: 6;
+    -fx-border-color: -color-border-default;
+    -fx-border-width: 0.5;
+}
