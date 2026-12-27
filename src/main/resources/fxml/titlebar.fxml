@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:id="bar" styleClass="title-bar" alignment="CENTER_LEFT"
+      fx:controller="com.ayoub.jsnip.ui.TitleBarController"
+      onMousePressed="#press" onMouseDragged="#drag" onMouseClicked="#click">
+
+    <FontIcon iconLiteral="fth-terminal"/>
+    <Label text="JSnip"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Button styleClass="window-button" focusTraversable="false" onAction="#minimize">
+        <graphic><FontIcon iconLiteral="fth-minus"/></graphic>
+    </Button>
+    <Button styleClass="window-button" focusTraversable="false" onAction="#toggleMaximize">
+        <graphic><FontIcon fx:id="maximizeIcon" iconLiteral="fth-square"/></graphic>
+    </Button>
+    <Button styleClass="window-button, close" focusTraversable="false" onAction="#close">
+        <graphic><FontIcon iconLiteral="fth-x"/></graphic>
+    </Button>
+</HBox>

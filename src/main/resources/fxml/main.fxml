@@ -6,26 +6,29 @@
 <BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.ayoub.jsnip.ui.MainController">
 
     <top>
-        <ToolBar>
-            <MenuBar>
-                <Menu text="File">
-                    <MenuItem text="New session" accelerator="Shortcut+N" onAction="#newSession"/>
-                    <MenuItem text="Open .jsh..." accelerator="Shortcut+O" onAction="#open"/>
-                    <MenuItem text="Save .jsh..." accelerator="Shortcut+S" onAction="#save"/>
-                    <SeparatorMenuItem/>
-                    <MenuItem text="Save snippet..." onAction="#saveSnippet"/>
-                </Menu>
-                <Menu text="Libraries">
-                    <MenuItem text="Add JAR..." onAction="#addJar"/>
-                    <MenuItem text="Add class folder..." onAction="#addFolder"/>
-                    <MenuItem text="Add Maven dependency..." onAction="#addMaven"/>
-                </Menu>
-            </MenuBar>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Button styleClass="theme-toggle" focusTraversable="false" onAction="#toggleTheme">
-                <graphic><FontIcon fx:id="themeIcon" iconLiteral="fth-sun"/></graphic>
-            </Button>
-        </ToolBar>
+        <VBox>
+            <fx:include source="titlebar.fxml"/>
+            <ToolBar>
+                <MenuBar>
+                    <Menu text="File">
+                        <MenuItem text="New session" accelerator="Shortcut+N" onAction="#newSession"/>
+                        <MenuItem text="Open .jsh..." accelerator="Shortcut+O" onAction="#open"/>
+                        <MenuItem text="Save .jsh..." accelerator="Shortcut+S" onAction="#save"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem text="Save snippet..." onAction="#saveSnippet"/>
+                    </Menu>
+                    <Menu text="Libraries">
+                        <MenuItem text="Add JAR..." onAction="#addJar"/>
+                        <MenuItem text="Add class folder..." onAction="#addFolder"/>
+                        <MenuItem text="Add Maven dependency..." onAction="#addMaven"/>
+                    </Menu>
+                </MenuBar>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button styleClass="theme-toggle" focusTraversable="false" onAction="#toggleTheme">
+                    <graphic><FontIcon fx:id="themeIcon" iconLiteral="fth-sun"/></graphic>
+                </Button>
+            </ToolBar>
+        </VBox>
     </top>
     <left>
         <VBox prefWidth="200" styleClass="panel">

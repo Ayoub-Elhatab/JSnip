@@ -3,7 +3,9 @@ package com.ayoub.jsnip;
 
 import com.ayoub.jsnip.ui.MainController;
 import atlantafx.base.theme.*;
+import com.ayoub.jsnip.ui.WindowResizer;
 import javafx.collections.ListChangeListener;
+import javafx.stage.StageStyle;
 import javafx.stage.Window;
 
 import java.util.List;
@@ -33,9 +35,13 @@ public class JSnipApp extends Application {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
         Scene scene = new Scene(loader.load(), 1280, 800);
         MainController controller = loader.getController();
+        stage.initStyle(StageStyle.UNDECORATED);
         stage.setOnHidden(e -> controller.shutdown());
         stage.setTitle("JSnip");
         stage.setScene(scene);
+        stage.setMinWidth(800);
+        stage.setMinHeight(500);
+        WindowResizer.attach(stage);
         stage.show();
     }
 

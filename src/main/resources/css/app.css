@@ -1,19 +1,58 @@
-
-.menu-bar {
-    -fx-background-color: transparent; -fx-padding: 0;
-}
-
+/* Shared */
 .ikonli-font-icon {
     -fx-icon-color: -color-fg-default;
     -fx-icon-size: 16px;
 }
 
-.button.theme-toggle,
-.menu-bar .menu,
-.context-menu .menu-item {
-    -fx-cursor: hand;
+.code, .code-area, .list-cell {
+    -fx-font-family: "JetBrains Mono", "Consolas", monospace;
+    -fx-font-size: 13px;
 }
 
+/* Title bar  */
+.title-bar {
+    -fx-background-color: -color-bg-default;
+    -fx-padding: 0 0 0 12;
+    -fx-spacing: 0;
+}
+.title-bar > .label { -fx-padding: 0 0 0 8; }
+
+.button.window-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+.button.window-button:hover { -fx-background-color: -color-border-default; }
+.button.close:hover { -fx-background-color: #c42b1c; }
+.button.close:hover .ikonli-font-icon { -fx-icon-color: white; }
+
+/* Menu bar */
+.menu-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.menu-bar .menu {
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+.menu-bar .menu:hover,
+.menu-bar .menu:showing { -fx-background-color: -color-border-default; }
+.menu-bar .menu .label { -fx-text-fill: -color-fg-default; }
+
+.button.theme-toggle {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 50;
+    -fx-border-color: transparent;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+}
+.button.theme-toggle:hover { -fx-background-color: -color-border-default; }
+
+/* Dropdown menus */
 .context-menu {
     -fx-background-color: -color-border-default, -color-bg-subtle;
     -fx-background-insets: 0, 1;
@@ -23,27 +62,16 @@
 .context-menu .menu-item {
     -fx-background-radius: 4;
     -fx-padding: 6 12;
+    -fx-cursor: hand;
 }
 .context-menu .menu-item:focused { -fx-background-color: -color-border-default; }
 .context-menu .menu-item .label { -fx-text-fill: -color-fg-default; }
-.context-menu .menu-item:focused .label { -fx-text-fill: -color-fg-default; }
 .context-menu .menu-item .accelerator-text { -fx-fill: -color-fg-muted; }
-.context-menu .menu-item:focused .accelerator-text { -fx-fill: -color-fg-muted; }
-.context-menu .separator .line { -fx-border-color: -color-border-default transparent transparent transparent; }
-
-.menu-bar .menu { -fx-background-radius: 4; }
-.menu-bar .menu:hover, .menu-bar .menu:showing { -fx-background-color: -color-border-default; }
-.menu-bar .menu .label { -fx-text-fill: -color-fg-default; }
-
-.button.theme-toggle {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-background-radius: 50;
-    -fx-border-color: transparent;
-    -fx-padding: 8;
+.context-menu .separator .line {
+    -fx-border-color: -color-border-default transparent transparent transparent;
 }
-.button.theme-toggle:hover { -fx-background-color: -color-border-default; }
 
+/* Panels */
 .panel {
     -fx-padding: 10;
     -fx-spacing: 6;
@@ -51,56 +79,31 @@
     -fx-border-width: 0.5;
 }
 
+/* Result cells */
 .cell {
     -fx-padding: 0 0 8 0;
     -fx-border-color: transparent transparent -color-border-default transparent;
 }
+.output { -fx-text-fill: -color-success-fg; }
+.error { -fx-text-fill: -color-danger-fg; }
 
-.code, .code-area, .list-cell {
-    -fx-font-family: "JetBrains Mono", "Consolas", monospace;
-    -fx-font-size: 13px;
-}
-
-.brand {
-    -fx-font-weight: bold;
-    -fx-padding: 0 12 0 0;
-}
-
-.output {
-    -fx-text-fill: -color-success-fg;
-}
-
-.error {
-    -fx-text-fill: -color-danger-fg;
-}
-
+/* Editor */
 .code-area {
     -fx-background-color: -color-bg-default;
     -fx-border-color: -color-border-default;
 }
-.code-area .text {
-    -fx-fill: -color-fg-default;
-}
-.code-area .caret {
-    -fx-stroke: -color-fg-default;
-}
-.code-area .keyword {
-    -fx-fill: -color-warning-fg;
-}
-.code-area .string {
-    -fx-fill: -color-success-fg;
-}
-.code-area .number {
-    -fx-fill: -color-accent-fg;
-}
-.code-area .comment {
-    -fx-fill: -color-fg-muted;
-}
+.code-area .text { -fx-fill: -color-fg-default; }
+.code-area .caret { -fx-stroke: -color-fg-default; }
+.code-area .keyword { -fx-fill: -color-warning-fg; }
+.code-area .string { -fx-fill: -color-success-fg; }
+.code-area .number { -fx-fill: -color-accent-fg; }
+.code-area .comment { -fx-fill: -color-fg-muted; }
 .code-area .bad {
     -rtfx-underline-color: red;
     -rtfx-underline-width: 1.5;
 }
 
+/* Status row */
 .button.stop-button {
     -fx-background-color: -color-border-default;
     -fx-background-insets: 0;
@@ -111,6 +114,3 @@
     -fx-cursor: hand;
 }
 .button.stop-button:hover { -fx-border-color: -color-fg-muted; }
-
-
-
