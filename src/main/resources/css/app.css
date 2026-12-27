@@ -5,3 +5,15 @@
     -fx-border-color: -color-border-default;
     -fx-border-width: 0.5;
 }
+
+.cell {
+    -fx-padding: 0 0 8 0;
+    -fx-border-color: transparent transparent -color-border-default transparent;
+}
+
+.code, .code-area, .list-cell {
+    -fx-font-family: "JetBrains Mono", "Consolas", monospace;
+    -fx-font-size: 13px;
+}
+
+

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.ayoub.jsnip.ui.CellController" spacing="6" styleClass="cell">
+
+    <HBox spacing="8">
+        <Label fx:id="source" styleClass="code" wrapText="true" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        <Label fx:id="time"/>
+        <Button text="Edit" onAction="#edit"/>
+    </HBox>
+    <Label fx:id="output" styleClass="code, output" wrapText="true"/>
+</VBox>

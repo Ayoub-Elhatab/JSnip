@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.fxmisc.richtext.CodeArea?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.ayoub.jsnip.ui.SessionController">
+
+    <center>
+        <ScrollPane fx:id="scroll" fitToWidth="true">
+            <VBox fx:id="cells" spacing="8" styleClass="panel"/>
+        </ScrollPane>
+    </center>
+    <right>
+        <VBox prefWidth="260" styleClass="panel">
+            <Label text="VARIABLES"/>
+            <ListView fx:id="variables"/>
+            <Label text="METHODS AND TYPES"/>
+            <ListView fx:id="methods"/>
+            <Label text="IMPORTS"/>
+            <ListView fx:id="imports"/>
+        </VBox>
+    </right>
+    <bottom>
+        <VBox styleClass="panel">
+            <CodeArea fx:id="editor" prefHeight="120"/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Enter run · Shift+Enter new line · Tab complete"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="status" text="Ready"/>
+                <Button text="Stop" onAction="#stop"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
