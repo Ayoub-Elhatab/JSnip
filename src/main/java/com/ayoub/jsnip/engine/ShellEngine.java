@@ -138,7 +138,11 @@ public class ShellEngine implements AutoCloseable {
                         .map(v -> v.typeName() + " " + v.name() + " = " + shell.varValue(v)).toList(),
                 java.util.stream.Stream.concat(
                         shell.methods().filter(m -> shell.status(m).isActive())
-                                .map(m -> m.name() + " " + m.signature()),
+                                .map(m -> {
+                                    String signature = m.signature();
+                                    int end = signature.lastIndexOf(')') + 1;
+                                    return signature.substring(end) + " " + m.name() + signature.substring(0, end);
+                                }),
                         shell.types().filter(t -> shell.status(t).isActive())
                                 .map(t -> "type " + t.name())).toList(),
                 shell.imports().filter(i -> shell.status(i).isActive())
@@ -146,14 +150,16 @@ public class ShellEngine implements AutoCloseable {
     }
 
     /**
-     * Returns the source of all active snippets.
+     * Returns the source of the active snippets, without statements such as loops.
      *
      * @return script text in evaluation order
      */
     public CompletableFuture<String> script() {
         return submit(() -> String.join("\n", shell.snippets()
                 .filter(s -> shell.status(s).isActive())
-                .map(Snippet::source).filter(s -> !s.contains("/*jsnip*/")).toList()));
+                .filter(s -> s.kind() != Snippet.Kind.STATEMENT)
+                .map(Snippet::source)
+                .toList()));
     }
 
     /**
@@ -255,13 +261,14 @@ public class ShellEngine implements AutoCloseable {
     }
 
     /**
-     * Runs a task on the shell thread.
+     * Runs a task on the shell thread. Tasks sent after closing are ignored.
      *
      * @param task the task
      * @param <T> result type
      * @return the pending result
      */
     private <T> CompletableFuture<T> submit(Supplier<T> task) {
+        if (worker.isShutdown()) return new CompletableFuture<>();
         return CompletableFuture.supplyAsync(task, worker);
     }
 }

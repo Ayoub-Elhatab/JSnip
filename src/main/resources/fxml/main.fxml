@@ -7,7 +7,6 @@
 
     <top>
         <ToolBar>
-            <Label text="JSnip" styleClass="brand"/>
             <MenuBar>
                 <Menu text="File">
                     <MenuItem text="New session" accelerator="Shortcut+N" onAction="#newSession"/>
@@ -23,7 +22,7 @@
                 </Menu>
             </MenuBar>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button onAction="#toggleTheme">
+            <Button styleClass="theme-toggle" focusTraversable="false" onAction="#toggleTheme">
                 <graphic><FontIcon fx:id="themeIcon" iconLiteral="fth-sun"/></graphic>
             </Button>
         </ToolBar>

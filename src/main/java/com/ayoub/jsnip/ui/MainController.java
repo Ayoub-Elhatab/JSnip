@@ -35,6 +35,7 @@ public class MainController {
     /** Restores saved data and sessions. */
     @FXML
     private void initialize() {
+        history.setCellFactory(list -> historyCell());
         history.setOnMouseClicked(e -> {
             String code = history.getSelectionModel().getSelectedItem();
             if (code != null) current().setInput(code);
@@ -51,6 +52,31 @@ public class MainController {
         List<String> saved = Store.list("sessions");
         saved.forEach(this::openSession);
         if (saved.isEmpty()) newSession();
+    }
+
+    /**
+     * Creates a one line history cell with the full code as a tooltip.
+     *
+     * @return the list cell
+     */
+    private ListCell<String> historyCell() {
+        ListCell<String> cell = new ListCell<>() {
+            @Override
+            protected void updateItem(String code, boolean empty) {
+                super.updateItem(code, empty);
+                if (empty || code == null) {
+                    setText(null);
+                    setTooltip(null);
+                    return;
+                }
+                String text = code.strip();
+                int end = text.indexOf('\n');
+                setText(end < 0 ? text : text.substring(0, end).strip() + " …");
+                setTooltip(new Tooltip(text));
+            }
+        };
+        cell.setPrefWidth(0);
+        return cell;
     }
 
     /** Opens a new session tab. */

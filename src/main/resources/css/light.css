@@ -1,0 +1,16 @@
+.root {
+    -color-bg-default: #fffaf8;
+    -color-bg-subtle: #f7efec;
+    -color-bg-overlay: #ffffff;
+    -color-bg-inset: #f2e8e4;
+    -color-fg-default: #171a26;
+    -color-fg-muted: #5f6577;
+    -color-border-default: #e6d8d3;
+    -color-border-muted: #efe5e1;
+    -color-accent-fg: #00796b;
+    -color-accent-emphasis: #d93636;
+    -color-accent-muted: #d9363655;
+    -color-success-fg: #00796b;
+    -color-warning-fg: #b84a2b;
+    -color-danger-fg: #c62828;
+}

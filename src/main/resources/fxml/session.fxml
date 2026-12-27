@@ -27,7 +27,7 @@
                 <Label text="Enter run · Shift+Enter new line · Tab complete"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Label fx:id="status" text="Ready"/>
-                <Button text="Stop" onAction="#stop"/>
+                <Button text="Stop" styleClass="stop-button" focusTraversable="false" onAction="#stop"/>
             </HBox>
         </VBox>
     </bottom>

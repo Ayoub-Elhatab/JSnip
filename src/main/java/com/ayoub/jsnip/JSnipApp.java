@@ -3,6 +3,10 @@ package com.ayoub.jsnip;
 
 import com.ayoub.jsnip.ui.MainController;
 import atlantafx.base.theme.*;
+import javafx.collections.ListChangeListener;
+import javafx.stage.Window;
+
+import java.util.List;
 import java.util.Objects;
 import java.util.prefs.Preferences;
 import javafx.application.Application;
@@ -24,10 +28,10 @@ public class JSnipApp extends Application {
      */
     @Override
     public void start(Stage stage) throws IOException {
+        Window.getWindows().addListener((ListChangeListener<Window>) change -> restyle());
         theme(isDark());
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
         Scene scene = new Scene(loader.load(), 1280, 800);
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/app.css")).toExternalForm());
         MainController controller = loader.getController();
         stage.setOnHidden(e -> controller.shutdown());
         stage.setTitle("JSnip");
@@ -45,6 +49,21 @@ public class JSnipApp extends Application {
                 ? new PrimerDark().getUserAgentStylesheet()
                 : new PrimerLight().getUserAgentStylesheet());
         Preferences.userNodeForPackage(JSnipApp.class).put("theme", dark ? "dark" : "light");
+        restyle();
+    }
+
+    /** Applies the app stylesheets to any stage that does not have them yet. */
+    private static void restyle() {
+        String palette = isDark() ? "/css/dark.css" : "/css/light.css";
+        List<String> sheets = List.of(
+                Objects.requireNonNull(JSnipApp.class.getResource("/css/app.css")).toExternalForm(),
+                Objects.requireNonNull(JSnipApp.class.getResource(palette)).toExternalForm());
+        for (Window window : Window.getWindows()) {
+            if (window instanceof Stage stage && stage.getScene() != null
+                    && !stage.getScene().getStylesheets().equals(sheets)) {
+                stage.getScene().getStylesheets().setAll(sheets);
+            }
+        }
     }
 
     /**

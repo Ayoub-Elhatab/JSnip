@@ -8,6 +8,42 @@
     -fx-icon-size: 16px;
 }
 
+.button.theme-toggle,
+.menu-bar .menu,
+.context-menu .menu-item {
+    -fx-cursor: hand;
+}
+
+.context-menu {
+    -fx-background-color: -color-border-default, -color-bg-subtle;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 6;
+}
+.context-menu .menu-item {
+    -fx-background-radius: 4;
+    -fx-padding: 6 12;
+}
+.context-menu .menu-item:focused { -fx-background-color: -color-border-default; }
+.context-menu .menu-item .label { -fx-text-fill: -color-fg-default; }
+.context-menu .menu-item:focused .label { -fx-text-fill: -color-fg-default; }
+.context-menu .menu-item .accelerator-text { -fx-fill: -color-fg-muted; }
+.context-menu .menu-item:focused .accelerator-text { -fx-fill: -color-fg-muted; }
+.context-menu .separator .line { -fx-border-color: -color-border-default transparent transparent transparent; }
+
+.menu-bar .menu { -fx-background-radius: 4; }
+.menu-bar .menu:hover, .menu-bar .menu:showing { -fx-background-color: -color-border-default; }
+.menu-bar .menu .label { -fx-text-fill: -color-fg-default; }
+
+.button.theme-toggle {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 50;
+    -fx-border-color: transparent;
+    -fx-padding: 8;
+}
+.button.theme-toggle:hover { -fx-background-color: -color-border-default; }
+
 .panel {
     -fx-padding: 10;
     -fx-spacing: 6;
@@ -64,6 +100,17 @@
     -rtfx-underline-color: red;
     -rtfx-underline-width: 1.5;
 }
+
+.button.stop-button {
+    -fx-background-color: -color-border-default;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8;
+    -fx-padding: 6 14;
+    -fx-cursor: hand;
+}
+.button.stop-button:hover { -fx-border-color: -color-fg-muted; }
 
 
 
