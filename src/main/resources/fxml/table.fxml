@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.ayoub.jsnip.ui.TableController">
+    <center>
+        <TableView fx:id="table"/>
+    </center>
+</BorderPane>
