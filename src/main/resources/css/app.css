@@ -16,4 +16,45 @@
     -fx-font-size: 13px;
 }
 
+.brand {
+    -fx-font-weight: bold;
+    -fx-padding: 0 12 0 0;
+}
+
+.output {
+    -fx-text-fill: -color-success-fg;
+}
+
+.error {
+    -fx-text-fill: -color-danger-fg;
+}
+
+.code-area {
+    -fx-background-color: -color-bg-default;
+    -fx-border-color: -color-border-default;
+}
+.code-area .text {
+    -fx-fill: -color-fg-default;
+}
+.code-area .caret {
+    -fx-stroke: -color-fg-default;
+}
+.code-area .keyword {
+    -fx-fill: -color-warning-fg;
+}
+.code-area .string {
+    -fx-fill: -color-success-fg;
+}
+.code-area .number {
+    -fx-fill: -color-accent-fg;
+}
+.code-area .comment {
+    -fx-fill: -color-fg-muted;
+}
+.code-area .bad {
+    -rtfx-underline-color: red;
+    -rtfx-underline-width: 1.5;
+}
+
+
 
