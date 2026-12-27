@@ -11,6 +11,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
 import javafx.stage.FileChooser;
+import org.kordamp.ikonli.javafx.FontIcon;
+
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -26,11 +28,12 @@ public class MainController {
     @FXML private TabPane tabs;
     @FXML private ListView<String> history;
     @FXML private ListView<String> snippets;
+    @FXML private FontIcon themeIcon;
 
     private final List<SessionController> sessions = new ArrayList<>();
     private int counter;
 
-    /** Opens the first session and wires the history list. */
+    /** Restores saved data and sessions. */
     @FXML
     private void initialize() {
         history.setOnMouseClicked(e -> {
@@ -45,6 +48,7 @@ public class MainController {
         for (String entry : Store.read("history.txt").split("\0")) {
             if (!entry.isBlank()) history.getItems().add(entry);
         }
+        updateThemeIcon();
         List<String> saved = Store.list("sessions");
         saved.forEach(this::openSession);
         if (saved.isEmpty()) newSession();
@@ -158,7 +162,6 @@ public class MainController {
     }
 
     /** Opens the command palette. */
-    @FXML
     public void palette() {
         Map<String, Runnable> commands = new LinkedHashMap<>();
         commands.put("New session", this::newSession);
@@ -168,10 +171,19 @@ public class MainController {
         commands.put("Add JAR", this::addJar);
         commands.put("Add class folder", this::addFolder);
         commands.put("Add Maven dependency", this::addMaven);
-        commands.put("Theme: Primer Dark", () -> JSnipApp.theme("dark"));
-        commands.put("Theme: Nord Dark", () -> JSnipApp.theme("nord"));
-        commands.put("Theme: Light", () -> JSnipApp.theme("light"));
         PaletteController.open(commands);
+    }
+
+    /** Switches between dark and light. */
+    @FXML
+    private void toggleTheme() {
+        JSnipApp.theme(!JSnipApp.isDark());
+        updateThemeIcon();
+    }
+
+    /** Shows a sun in dark mode and a moon in light mode. */
+    private void updateThemeIcon() {
+        themeIcon.setIconLiteral(JSnipApp.isDark() ? "fth-sun" : "fth-moon");
     }
 
     /**

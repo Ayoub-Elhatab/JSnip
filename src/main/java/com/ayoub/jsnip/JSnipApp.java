@@ -26,13 +26,13 @@ public class JSnipApp extends Application {
      */
     @Override
     public void start(Stage stage) throws IOException {
-        theme(Preferences.userNodeForPackage(JSnipApp.class).get("theme", "dark"));
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("main.fxml"));
+        theme(isDark());
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
         Scene scene = new Scene(loader.load(), 1280, 800);
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("app.css")).toExternalForm());
-        Platform.runLater(() -> scene.getAccelerators().put(KeyCombination.keyCombination("Shortcut+Shift+P"),
-                ((MainController) loader.getController())::palette));
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/app.css")).toExternalForm());
         MainController controller = loader.getController();
+        Platform.runLater(() -> scene.getAccelerators().put(
+                KeyCombination.keyCombination("Shortcut+Shift+P"), controller::palette));
         stage.setOnHidden(e -> controller.shutdown());
         stage.setTitle("JSnip");
         stage.setScene(scene);
@@ -42,16 +42,22 @@ public class JSnipApp extends Application {
     /**
      * Applies and remembers a theme.
      *
-     * @param name dark, nord or light
+     * @param dark true for dark, false for light
      */
-    public static void theme(String name) {
-        var theme = switch (name) {
-            case "nord" -> new NordDark();
-            case "light" -> new PrimerLight();
-            default -> new PrimerDark();
-        };
-        Application.setUserAgentStylesheet(theme.getUserAgentStylesheet());
-        Preferences.userNodeForPackage(JSnipApp.class).put("theme", name);
+    public static void theme(boolean dark) {
+        Application.setUserAgentStylesheet(dark
+                ? new PrimerDark().getUserAgentStylesheet()
+                : new PrimerLight().getUserAgentStylesheet());
+        Preferences.userNodeForPackage(JSnipApp.class).put("theme", dark ? "dark" : "light");
+    }
+
+    /**
+     * Reads the saved theme.
+     *
+     * @return true if the theme is dark
+     */
+    public static boolean isDark() {
+        return !"light".equals(Preferences.userNodeForPackage(JSnipApp.class).get("theme", "dark"));
     }
 
     /**

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.ayoub.jsnip.ui.MainController">
 
@@ -14,7 +15,10 @@
             <Button text="Add folder" onAction="#addFolder"/>
             <Button text="Add Maven" onAction="#addMaven"/>
             <Button text="Save snippet" onAction="#saveSnippet"/>
-            <Button text="Commands" onAction="#palette"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button onAction="#toggleTheme">
+                <graphic><FontIcon fx:id="themeIcon" iconLiteral="fth-sun"/></graphic>
+            </Button>
         </ToolBar>
     </top>
     <left>

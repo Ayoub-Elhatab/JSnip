@@ -1,4 +1,9 @@
 
+.ikonli-font-icon {
+    -fx-icon-color: -color-fg-default;
+    -fx-icon-size: 16px;
+}
+
 .panel {
     -fx-padding: 10;
     -fx-spacing: 6;
