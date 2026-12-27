@@ -3,8 +3,6 @@ package com.ayoub.jsnip;
 
 import com.ayoub.jsnip.ui.MainController;
 import atlantafx.base.theme.*;
-import javafx.application.Platform;
-import javafx.scene.input.KeyCombination;
 import java.util.Objects;
 import java.util.prefs.Preferences;
 import javafx.application.Application;
@@ -31,8 +29,6 @@ public class JSnipApp extends Application {
         Scene scene = new Scene(loader.load(), 1280, 800);
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/app.css")).toExternalForm());
         MainController controller = loader.getController();
-        Platform.runLater(() -> scene.getAccelerators().put(
-                KeyCombination.keyCombination("Shortcut+Shift+P"), controller::palette));
         stage.setOnHidden(e -> controller.shutdown());
         stage.setTitle("JSnip");
         stage.setScene(scene);

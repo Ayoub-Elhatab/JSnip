@@ -1,4 +1,8 @@
 
+.menu-bar {
+    -fx-background-color: transparent; -fx-padding: 0;
+}
+
 .ikonli-font-icon {
     -fx-icon-color: -color-fg-default;
     -fx-icon-size: 16px;

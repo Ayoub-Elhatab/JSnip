@@ -8,13 +8,20 @@
     <top>
         <ToolBar>
             <Label text="JSnip" styleClass="brand"/>
-            <Button text="New session" onAction="#newSession"/>
-            <Button text="Open .jsh" onAction="#open"/>
-            <Button text="Save .jsh" onAction="#save"/>
-            <Button text="Add JAR" onAction="#addJar"/>
-            <Button text="Add folder" onAction="#addFolder"/>
-            <Button text="Add Maven" onAction="#addMaven"/>
-            <Button text="Save snippet" onAction="#saveSnippet"/>
+            <MenuBar>
+                <Menu text="File">
+                    <MenuItem text="New session" accelerator="Shortcut+N" onAction="#newSession"/>
+                    <MenuItem text="Open .jsh..." accelerator="Shortcut+O" onAction="#open"/>
+                    <MenuItem text="Save .jsh..." accelerator="Shortcut+S" onAction="#save"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Save snippet..." onAction="#saveSnippet"/>
+                </Menu>
+                <Menu text="Libraries">
+                    <MenuItem text="Add JAR..." onAction="#addJar"/>
+                    <MenuItem text="Add class folder..." onAction="#addFolder"/>
+                    <MenuItem text="Add Maven dependency..." onAction="#addMaven"/>
+                </Menu>
+            </MenuBar>
             <Region HBox.hgrow="ALWAYS"/>
             <Button onAction="#toggleTheme">
                 <graphic><FontIcon fx:id="themeIcon" iconLiteral="fth-sun"/></graphic>

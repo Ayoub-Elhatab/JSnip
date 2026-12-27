@@ -12,7 +12,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
 import javafx.stage.FileChooser;
 import org.kordamp.ikonli.javafx.FontIcon;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -159,19 +158,6 @@ public class MainController {
                 Platform.runLater(() -> error(e));
             }
         }));
-    }
-
-    /** Opens the command palette. */
-    public void palette() {
-        Map<String, Runnable> commands = new LinkedHashMap<>();
-        commands.put("New session", this::newSession);
-        commands.put("Open .jsh", this::open);
-        commands.put("Save .jsh", this::save);
-        commands.put("Save snippet", this::saveSnippet);
-        commands.put("Add JAR", this::addJar);
-        commands.put("Add class folder", this::addFolder);
-        commands.put("Add Maven dependency", this::addMaven);
-        PaletteController.open(commands);
     }
 
     /** Switches between dark and light. */
