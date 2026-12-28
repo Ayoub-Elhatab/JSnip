@@ -198,6 +198,13 @@ public class MainController {
         themeIcon.setIconLiteral(JSnipApp.isDark() ? "fth-sun" : "fth-moon");
     }
 
+    /** Removes all history entries, including the saved ones. */
+    @FXML
+    private void clearHistory() {
+        history.getItems().clear();
+        Store.delete("history.txt");
+    }
+
     /**
      * Prompts for a line of text.
      *

@@ -36,6 +36,8 @@
             <ListView fx:id="snippets"/>
             <Label text="HISTORY"/>
             <ListView fx:id="history" VBox.vgrow="ALWAYS"/>
+            <Button text="Clear history" styleClass="stop-button" maxWidth="Infinity"
+                    focusTraversable="false" onAction="#clearHistory"/>
         </VBox>
     </left>
     <center>
