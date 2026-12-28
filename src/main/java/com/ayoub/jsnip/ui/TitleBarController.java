@@ -3,6 +3,7 @@ package com.ayoub.jsnip.ui;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.control.Label;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
@@ -16,6 +17,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 public class TitleBarController {
 
     @FXML private HBox bar;
+    @FXML private Label title;
     @FXML private FontIcon maximizeIcon;
 
     private Rectangle2D restore;
@@ -94,5 +96,14 @@ public class TitleBarController {
      */
     private Stage stage() {
         return (Stage) bar.getScene().getWindow();
+    }
+
+    /**
+     * Sets the text shown in the bar.
+     *
+     * @param text the title
+     */
+    public void setTitle(String text) {
+        title.setText(text);
     }
 }

@@ -2,9 +2,12 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml"
+<BorderPane xmlns:fx="http://javafx.com/fxml" styleClass="table-window"
             fx:controller="com.ayoub.jsnip.ui.TableController">
+    <top>
+        <fx:include fx:id="titleBar" source="titlebar.fxml"/>
+    </top>
     <center>
-        <TableView fx:id="table"/>
+        <TableView fx:id="table" styleClass="data-table"/>
     </center>
 </BorderPane>

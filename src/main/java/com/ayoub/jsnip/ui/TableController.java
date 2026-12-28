@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
@@ -17,22 +18,28 @@ import java.util.List;
  */
 public class TableController {
 
+    @FXML private TitleBarController titleBarController;
     @FXML private TableView<String[]> table;
 
     /**
      * Opens a table window.
      *
      * @param title variable name
-     * @param rows header row followed by data rows
+     * @param rows  header row followed by data rows
      */
     public static void open(String title, List<String[]> rows) {
         if (rows.isEmpty()) return;
         try {
             FXMLLoader loader = new FXMLLoader(TableController.class.getResource("/fxml/table.fxml"));
-            Stage stage = new Stage();
+            Stage stage = new Stage(StageStyle.UNDECORATED);
             stage.setTitle(title);
             stage.setScene(new Scene(loader.load(), 600, 400));
-            loader.<TableController>getController().fill(rows);
+            TableController controller = loader.getController();
+            controller.titleBarController.setTitle(title);
+            controller.fill(rows);
+            stage.setMinWidth(360);
+            stage.setMinHeight(220);
+            WindowResizer.attach(stage);
             stage.show();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
@@ -53,6 +60,7 @@ public class TableController {
                     index < d.getValue().length ? d.getValue()[index] : ""));
             table.getColumns().add(column);
         }
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         table.getItems().setAll(rows.subList(1, rows.size()));
     }
 }
