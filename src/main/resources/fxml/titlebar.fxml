@@ -11,10 +11,10 @@
     <FontIcon iconLiteral="fth-terminal"/>
     <Label fx:id="title" text="JSnip"/>
     <Region HBox.hgrow="ALWAYS"/>
-    <Button styleClass="window-button" focusTraversable="false" onAction="#minimize">
+    <Button fx:id="minimizeButton" styleClass="window-button" focusTraversable="false" onAction="#minimize">
         <graphic><FontIcon iconLiteral="fth-minus"/></graphic>
     </Button>
-    <Button styleClass="window-button" focusTraversable="false" onAction="#toggleMaximize">
+    <Button fx:id="maximizeButton" styleClass="window-button" focusTraversable="false" onAction="#toggleMaximize">
         <graphic><FontIcon fx:id="maximizeIcon" iconLiteral="fth-square"/></graphic>
     </Button>
     <Button styleClass="window-button, close" focusTraversable="false" onAction="#close">

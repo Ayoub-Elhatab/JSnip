@@ -212,9 +212,7 @@ public class MainController {
      * @return the answer, if any
      */
     private Optional<String> ask(String prompt) {
-        TextInputDialog dialog = new TextInputDialog();
-        dialog.setHeaderText(prompt);
-        return dialog.showAndWait().filter(s -> !s.isBlank());
+        return PromptController.ask(tabs.getScene().getWindow(), prompt);
     }
 
     /** Closes every session. */

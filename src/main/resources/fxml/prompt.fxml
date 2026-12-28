@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" styleClass="table-window" prefWidth="380"
+            fx:controller="com.ayoub.jsnip.ui.PromptController">
+    <top>
+        <fx:include fx:id="titleBar" source="titlebar.fxml"/>
+    </top>
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            <Label fx:id="message"/>
+            <TextField fx:id="input"/>
+            <HBox spacing="8" alignment="CENTER_RIGHT">
+                <Button text="Cancel" styleClass="stop-button" cancelButton="true" onAction="#cancel"/>
+                <Button text="OK" styleClass="primary-button" defaultButton="true" onAction="#accept"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -3,6 +3,7 @@ package com.ayoub.jsnip.ui;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
@@ -19,6 +20,8 @@ public class TitleBarController {
     @FXML private HBox bar;
     @FXML private Label title;
     @FXML private FontIcon maximizeIcon;
+    @FXML private Button minimizeButton;
+    @FXML private Button maximizeButton;
 
     private Rectangle2D restore;
     private double offsetX;
@@ -54,7 +57,10 @@ public class TitleBarController {
      */
     @FXML
     private void click(MouseEvent event) {
-        if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) toggleMaximize();
+        if (maximizeButton.isVisible() && event.getButton() == MouseButton.PRIMARY
+                && event.getClickCount() == 2) {
+            toggleMaximize();
+        }
     }
 
     /** Minimizes the window. */
@@ -105,5 +111,13 @@ public class TitleBarController {
      */
     public void setTitle(String text) {
         title.setText(text);
+    }
+
+    /** Leaves only the close button. */
+    public void useAsDialog() {
+        for (Button button : new Button[]{minimizeButton, maximizeButton}) {
+            button.setVisible(false);
+            button.setManaged(false);
+        }
     }
 }

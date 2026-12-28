@@ -149,3 +149,14 @@
     -fx-alignment: CENTER_LEFT;
     -fx-text-fill: -color-fg-default;
 }
+
+/* Prompt */
+.button.primary-button {
+    -fx-background-color: -color-accent-emphasis;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-padding: 6 18;
+    -fx-cursor: hand;
+}
+.button.primary-button:hover { -fx-opacity: 0.85; }
