@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" styleClass="table-window" prefWidth="420"
+            fx:controller="com.ayoub.jsnip.ui.MessageController">
+    <top>
+        <fx:include fx:id="titleBar" source="titlebar.fxml"/>
+    </top>
+    <center>
+        <VBox spacing="16">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            <Label fx:id="message" wrapText="true" maxWidth="388"/>
+            <HBox alignment="CENTER_RIGHT">
+                <Button text="OK" styleClass="primary-button" defaultButton="true"
+                        cancelButton="true" onAction="#close"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

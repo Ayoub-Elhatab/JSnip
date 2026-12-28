@@ -178,7 +178,8 @@ public class MainController {
                 var jars = MavenFetcher.fetch(text);
                 Platform.runLater(() -> {
                     jars.forEach(session::addJar);
-                    new Alert(Alert.AlertType.INFORMATION, "Added " + jars.size() + " JARs").show();
+                    MessageController.show(tabs.getScene().getWindow(), "Maven",
+                            "Added " + jars.size() + " JARs", false);
                 });
             } catch (Exception e) {
                 Platform.runLater(() -> error(e));
@@ -243,11 +244,11 @@ public class MainController {
     }
 
     /**
-     * Shows an error dialog.
+     * Shows an error window.
      *
      * @param e the failure
      */
     private void error(Exception e) {
-        new Alert(Alert.AlertType.ERROR, e.getMessage()).show();
+        MessageController.show(tabs.getScene().getWindow(), "Error", String.valueOf(e.getMessage()), true);
     }
 }
