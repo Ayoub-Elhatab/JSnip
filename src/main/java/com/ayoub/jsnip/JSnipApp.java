@@ -5,6 +5,7 @@ import com.ayoub.jsnip.ui.MainController;
 import atlantafx.base.theme.*;
 import com.ayoub.jsnip.ui.WindowResizer;
 import javafx.collections.ListChangeListener;
+import javafx.scene.image.Image;
 import javafx.stage.StageStyle;
 import javafx.stage.Window;
 
@@ -42,6 +43,8 @@ public class JSnipApp extends Application {
         stage.setMinWidth(800);
         stage.setMinHeight(500);
         WindowResizer.attach(stage);
+        stage.getIcons().add(new Image(Objects.requireNonNull(
+                getClass().getResourceAsStream("/icons/icon.png"))));
         stage.show();
     }
 

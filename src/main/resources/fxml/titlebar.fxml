@@ -2,13 +2,17 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 
 <HBox xmlns:fx="http://javafx.com/fxml"
       fx:id="bar" styleClass="title-bar" alignment="CENTER_LEFT"
       fx:controller="com.ayoub.jsnip.ui.TitleBarController"
       onMousePressed="#press" onMouseDragged="#drag" onMouseClicked="#click">
 
-    <FontIcon iconLiteral="fth-terminal"/>
+    <ImageView fitWidth="18" fitHeight="18" preserveRatio="true" smooth="true">
+        <image><Image url="@/icons/icon.png"/></image>
+    </ImageView>
     <Label fx:id="title" text="JSnip"/>
     <Region HBox.hgrow="ALWAYS"/>
     <Button fx:id="minimizeButton" styleClass="window-button" focusTraversable="false" onAction="#minimize">
